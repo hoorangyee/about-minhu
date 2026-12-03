@@ -3,10 +3,6 @@ export interface Profile {
   name: string;
   /** 직무 한 줄 (예: "백엔드 개발자") */
   role: string;
-  /** 히어로 상단 상태 라인 (예: "현재 OO에서 일하고 있습니다") */
-  status: string;
-  /** 히어로 헤드라인 — 배열의 각 항목이 한 줄로 렌더링됨 */
-  headline: string[];
   /** 히어로 하단 요약 문단 */
   summary: string;
   /** About 섹션 문단들 */
@@ -51,8 +47,7 @@ export interface Project {
   /** 상세·다이어그램 조회 키. 값이 있고 상세가 존재하면 카드가 클릭 대상이 됩니다 */
   slug?: string;
   description: string;
-  /** 재직 중 수행(work) / 개인·오픈소스(personal) — 프로젝트 섹션의 그룹 구분 */
-  group: "work" | "personal";
+  group: "automation" | "research" | "product" | "archive";
   /** 수행 맥락 한 줄 (예: "OO 재직 중 · 프론트·백엔드 함께 개발") — 코드 비공개 프로젝트의 신뢰를 보강 */
   context?: string;
   /** 표기용 수행 시기 (예: "2026") */
@@ -64,6 +59,7 @@ export interface Project {
   bookUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
+  demoVideoUrl?: string;
   paperUrl?: string;
 }
 
@@ -78,6 +74,8 @@ export interface DetailSection {
   heading: string;
   /** 각 항목이 문단 하나 */
   body: string[];
+  /** 여러 사례를 묶은 프로젝트에서 이 절에 해당하는 다이어그램 */
+  showDiagram?: boolean;
 }
 
 export interface ProjectDetail {

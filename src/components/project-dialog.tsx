@@ -28,6 +28,7 @@ export function ProjectDialog({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const savedBodyOverflow = useRef("");
   const pressedOnBackdrop = useRef(false);
 
@@ -36,7 +37,7 @@ export function ProjectDialog({
     if (!dialog) return;
     dialog.showModal();
     // 같은 모달을 다시 열면 이전 스크롤 위치가 남아 있습니다
-    dialog.scrollTop = 0;
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
     savedBodyOverflow.current = document.body.style.overflow;
     // showModal()이 배경 상호작용은 막지만 일부 브라우저에서 본문 스크롤은 남습니다
     document.body.style.overflow = "hidden";
@@ -70,29 +71,31 @@ export function ProjectDialog({
            */
           if (pressedOnBackdrop.current && event.target === ref.current) ref.current?.close();
         }}
-        className="m-auto max-h-[85vh] w-[min(46rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-line bg-surface p-0 text-ink"
+        className="m-auto max-h-[85vh] w-[min(46rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-line bg-surface p-0 text-ink open:flex"
       >
-        <div className="sticky top-0 z-10 flex justify-end bg-surface px-3 pt-3 pb-1">
-          <button
-            type="button"
-            onClick={() => ref.current?.close()}
-            aria-label={closeLabel}
-            className="flex size-9 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-accent-soft hover:text-accent"
-          >
-            <svg
-              aria-hidden
-              viewBox="0 0 24 24"
-              className="size-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
+        <div ref={scrollRef} className="min-h-0 overflow-y-auto overscroll-contain">
+          <div className="sticky top-0 z-10 flex justify-end bg-surface px-3 pt-3 pb-1">
+            <button
+              type="button"
+              onClick={() => ref.current?.close()}
+              aria-label={closeLabel}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-accent-soft hover:text-accent"
             >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                className="size-4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8">{children}</div>
         </div>
-        <div className="px-6 pb-6 sm:px-8 sm:pb-8">{children}</div>
       </dialog>
     </>
   );

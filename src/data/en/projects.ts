@@ -1,112 +1,104 @@
 import type { Project } from "@/types/portfolio";
+import { automationProjects } from "./automation-projects";
+import { internalAutomationProject } from "./internal-automation";
 import { projects as projectsKo } from "@/data/projects";
 
-const linksOf = (title: string) => {
-  const ko = projectsKo.find((p) => p.title.startsWith(title));
-  return { githubUrl: ko?.githubUrl, demoUrl: ko?.demoUrl, paperUrl: ko?.paperUrl };
+const linksOf = (slug: string) => {
+  const ko = projectsKo.find((p) => p.slug === slug);
+  return {
+    githubUrl: ko?.githubUrl,
+    demoUrl: ko?.demoUrl,
+    demoVideoUrl: ko?.demoVideoUrl,
+    paperUrl: ko?.paperUrl,
+  };
 };
 
 export const projects: Project[] = [
+  ...automationProjects,
+  internalAutomationProject,
   {
-    title: "Desktop-to-Web CRM Migration",
-    slug: "crm-web-migration",
-    group: "work",
-    context: "SmartDoctor · Module design & implementation, plus the runtime foundation",
-    period: "2025 — Present",
+    title: "LRAGE · Evaluating AI Answers to Legal Questions",
+    slug: "lrage",
+    group: "research",
+    context: "University of Seoul NLP Lab · Co-first author",
+    period: "2024–2026",
     description:
-      "A long-running migration of the desktop CRM's reservation and clinical screens to the web. I designed and built the reservation calendar and clinical records screen, alongside authentication, the native bridge, and WebView2 runtime deployment. I then established an 'add API → standalone web app → webview embed' pattern and ported three desktop-only screens.",
-    impact: "Cross-stack development spanning the web, API, and desktop codebases",
+      "Our research team built a tool to compare how different document search methods and language models answer the same legal questions. I built the interface researchers use to set up experiments and the scoring system that grades answers against criteria for each question.",
+    techStack: ["Python", "lm-evaluation-harness", "Pyserini", "Gradio", "FastAPI", "React"],
+    ...linksOf("lrage"),
+  },
+  {
+    title: "Woodshed · A Guitar Practice Notebook",
+    slug: "woodshed",
+    group: "research",
+    context: "Personal project · From idea to deployment",
+    period: "2026",
+    description:
+      "I built Woodshed to keep track of short guitar phrases I learned and play them back. Players can enter notes by hand or import a picture of guitar tab, correct any misread notes, and share the result with other musicians.",
+    techStack: ["Next.js", "TypeScript", "Web Audio", "OpenAI API", "Drizzle", "Turso"],
+    ...linksOf("woodshed"),
+  },
+  {
+    title: "Inquiry Tracking for Clinic Call Centers",
+    slug: "call-center-crm",
+    group: "product",
+    context: "SmartDoctor clinic software · Interface and API development",
+    period: "2026",
+    description:
+      "I built the screens clinic call center staff use to log inquiries and take notes. When someone gets in touch again, staff can see the notes from earlier conversations on the same screen, even if the person contacted the clinic a different way.",
+    techStack: ["React", "TypeScript", "Kotlin", "WebSocket", "MSSQL"],
+  },
+  {
+    title: "Moving the SmartDoctor Desktop App to 64-bit",
+    slug: "desktop-x64",
+    group: "product",
+    context: "Chunneung IT · Migration design and implementation",
+    period: "2025",
+    description:
+      "When we moved SmartDoctor to 64-bit, clinics still depended on 32-bit software to connect their phones and payment terminals. I moved those connections into a separate program that talks to the new app, so clinics could keep using their equipment.",
+    techStack: ["C#", ".NET", "WPF", "IPC", "Sentry"],
+  },
+  {
+    title: "Moving SmartDoctor’s Desktop Screens to the Web",
+    slug: "crm-web-migration",
+    group: "archive",
+    context: "Chunneung IT · Scheduling and clinical interfaces and APIs",
+    period: "2025–present",
+    description:
+      "We moved scheduling and clinical records to the web one screen at a time so clinic staff could keep working in the desktop app. I connected the new screens to the app so staff could open them with their existing sign-in and settings.",
     techStack: ["React", "TypeScript", "Zustand", "Kotlin", "C#", "WebView2"],
   },
   {
-    title: "Call Center Consultation Management",
-    slug: "call-center-crm",
-    group: "work",
-    context: "SmartDoctor · Frontend and backend API together",
-    period: "2026",
+    title: "Automating Code Signing for Windows Apps",
+    slug: "windows-code-signing",
+    group: "archive",
+    context: "Chunneung IT · Release tools for development teams",
+    period: "2026.08–09",
     description:
-      "A new web module for collecting, assigning, and tracking consultation leads at clinic call centers. It talks to the telephony middleware over WebSocket to create leads from incoming calls automatically, and provides three intake channels — bulk Excel upload, individual registration, and incoming-call auto-creation — plus server-side filtering. Fixed field-reported issues in short cycles, including a race condition that duplicated leads on a single call and reconnection instability.",
-    impact: "Replay with 12 categories observed in production: initial option requests 12 → 1, down 91.7%",
-    techStack: ["React", "TypeScript", "Kotlin", "WebSocket", "MSSQL"],
+      "Our developers needed a physical USB token to sign Windows apps for release. I moved signing to the cloud and built a shared tool that teams can use to sign files and verify their signatures as part of a build.",
+    techStack: ["GitHub Actions", "PowerShell", "DigiCert KeyLocker"],
   },
   {
     title: "Toss Payment Terminal Integration",
     slug: "payment-terminal",
-    group: "work",
-    context: "SmartDoctor · Across desktop, web, and backend",
+    group: "archive",
+    context: "SmartDoctor · Desktop, web, and server development",
     period: "2026",
     description:
-      "Integrated Toss payment terminals into the CRM checkout flow. Built a WebSocket client with automatic reconnection for the desktop (.NET) and a payment-session state machine for the web, and solved the multi-pod failure — where the payment plugin and the CRM connected to different pods and couldn't find each other — by replacing the in-memory session registry with a Kafka fan-out relay.",
-    impact: "Proposed and designed the session routing for multi-pod environments",
+      "I connected the clinic checkout screen to Toss payment terminals. When the two connected to different servers, the terminal appeared offline. I used Kafka to share session information across servers so the checkout screen could reach the terminal.",
     techStack: ["Kafka", "WebSocket", "C#", "React", "Zustand"],
-  },
-  {
-    title: "64-bit Migration of the Desktop CRM",
-    slug: "desktop-x64",
-    group: "work",
-    context: "SmartDoctor · Proposed and led",
-    period: "2025",
-    description:
-      "What blocked the CRM's 64-bit migration was the set of 32-bit-only DLLs for carrier telephony and payment terminals. I designed a structure that isolates them in a separate 32-bit process communicating with the main app over IPC, complete with lifecycle management, automatic restarts, and error logging. I also collected the OS bitness distribution of real installations via Sentry to ground the migration decision in data.",
-    impact: "Cleared the path to 64-bit while keeping legacy integrations compatible",
-    techStack: ["C#", ".NET", "WPF", "IPC", "Sentry"],
-  },
-  {
-    title: "Cloud Code Signing Migration & Shared CI for Windows Apps",
-    slug: "windows-code-signing",
-    group: "work",
-    context: "SmartDoctor · Shared signing CI for internal Windows apps",
-    period: "2026.08–09",
-    description:
-      "Migrated Windows code signing to DigiCert KeyLocker in the cloud to address the management overhead and CI/CD constraints of physical USB authentication. Built a shared GitHub action for signing and verification that internal Windows apps can reuse in their existing build pipelines, and shared usage guidance with the team.",
-    impact: "Reusable cloud code-signing CI across apps without physical USB dependence",
-    techStack: ["GitHub Actions", "PowerShell", "DigiCert KeyLocker"],
-  },
-  {
-    title: "Deploy Notification Relay",
-    slug: "deploy-notifier",
-    group: "work",
-    context: "SmartDoctor · Internal tool wired into the deploy pipeline",
-    period: "2026",
-    description:
-      "An internal tool built to cut down on everyone individually checking whether a production hotfix actually shipped. It listens for deploy webhooks, diffs the commit range against the previous deploy, and posts a completion reply on the Slack thread linked to whatever Jira issue keys show up in those commits. I judged that notifying on regular releases too would likely become noise, so it picks out hotfix-shaped deploys only, and when it doesn't have enough information to tell, it stays silent and logs a warning rather than risk a false report.",
-    impact: "Built without being asked, and now a fixture of how the team operates",
-    techStack: ["TypeScript", "Vercel Functions", "Slack API", "Jira API"],
-  },
-  {
-    title: "LRAGE: Legal-Domain RAG Evaluation Toolkit",
-    slug: "lrage",
-    group: "personal",
-    context: "Open-source research · Co-first author",
-    period: "2024-2025",
-    description:
-      "An open-source toolkit connecting retrieval, reranking, generation, and evaluation for legal RAG. I extended lm-evaluation-harness to compare different component choices, then added a web UI for running experiments, tracking history, inspecting samples, and comparing results.",
-    impact: "Co-first-authored paper on arXiv · Handled most toolkit and GUI implementation",
-    techStack: ["Python", "lm-evaluation-harness", "Pyserini", "FastAPI", "React"],
-    ...linksOf("LRAGE"),
-  },
-  {
-    title: "Woodshed: A Community for Guitar Licks",
-    slug: "woodshed",
-    group: "personal",
-    context: "Personal project · From idea to deployment",
-    period: "2026",
-    description:
-      "A community for recording, practicing, and sharing guitar licks as TAB. I built a graphic TAB editor, transposition, playback, image import, visibility controls, and community features.",
-    techStack: ["Next.js", "TypeScript", "Drizzle", "Turso", "Auth.js", "Vitest"],
-    ...linksOf("Woodshed"),
   },
   {
     title: "Korean Architecture: A Prediction Model",
     slug: "architecture-prediction-model",
-    group: "personal",
-    context: "Joint entry with an architecture teammate · Problem framing & argument development",
+    group: "archive",
+    context: "Joint entry with a teammate studying architecture",
     period: "2026",
     description:
-      "A collaborative work imagining a future where behavior in spaces shaped by AI predictions reinforces those predictions. I helped frame the question of how lives never chosen can disappear from the data, structure the feedback-loop argument, and review the narrative and presentation.",
-    impact: "2026 젊은 건축가포럼 건축상 · Selected Entry",
+      "We explored how people’s choices might change if spaces were designed around AI predictions of their behavior. I helped trace how behavior in those spaces would feed back into future predictions. My teammate connected the idea to architectural history and created the visuals.",
+    impact: "Selected entry, Young Architects Forum architecture competition (2026)",
     techStack: [],
-    roles: ["Problem Framing", "Feedback-Loop Argument", "Narrative & Presentation Review"],
+    roles: ["Research question", "Analysis of space and behavior", "Presentation review"],
     bookUrl: "https://a5124-architecture-book.vercel.app",
   },
 ];

@@ -31,7 +31,9 @@ function CardBody({
 }) {
   const links = [
     { url: project.githubUrl, label: dict.code },
-    { url: project.demoUrl, label: dict.demo },
+    project.demoVideoUrl
+      ? { url: project.demoVideoUrl, label: dict.demoVideo }
+      : { url: project.demoUrl, label: dict.demo },
     { url: project.paperUrl, label: dict.paper },
     { url: project.bookUrl, label: dict.book },
   ].filter((l): l is { url: string; label: string } => Boolean(l.url));
@@ -39,9 +41,9 @@ function CardBody({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3">
-        <h3 id={titleId} className="text-lg font-bold">
+        <h4 id={titleId} className="text-lg font-bold">
           {project.title}
-        </h3>
+        </h4>
         {project.period && (
           <span className="shrink-0 font-mono text-xs text-muted">{project.period}</span>
         )}
@@ -75,71 +77,81 @@ function CardBody({
   );
 }
 
-export function Projects({ locale }: { locale: Locale }) {
-  const { projects, projectDetails } = getContent(locale);
+function ProjectGrid({ items, locale }: { items: Project[]; locale: Locale }) {
+  const { projectDetails } = getContent(locale);
   const dict = ui[locale].projects;
-  const groups = [
-    { key: "work", label: dict.workGroup },
-    { key: "personal", label: dict.personalGroup },
-  ] as const;
+  return (
+    <div className="-mb-5 grid gap-x-5 @min-[34rem]:grid-cols-2">
+      {items.map((project) => {
+        const detail = project.slug ? projectDetails[project.slug] : undefined;
+        if (!detail || !project.slug) {
+          return (
+            <article key={project.title} className={CARD_CLASS}>
+              <CardBody project={project} dict={dict} />
+            </article>
+          );
+        }
+        const cardTitleId = `project-${project.slug}-card-title`;
+        const dialogTitleId = `project-${project.slug}-title`;
+        const triggerId = `project-${project.slug}-trigger`;
+        /*
+         * 닫힌 dialog는 display:none이라 격자 항목을 만들지 않으므로
+         * 여섯째 구획 안에 트리거와 나란히 두어도 subgrid 정렬이 그대로입니다.
+         */
+        return (
+          <article key={project.title} className={CARD_CLASS}>
+            <CardBody
+              project={project}
+              dict={dict}
+              titleId={cardTitleId}
+              action={
+                <ProjectDialog
+                  triggerId={triggerId}
+                  triggerLabel={dict.detail}
+                  triggerLabelledById={cardTitleId}
+                  labelledById={dialogTitleId}
+                  closeLabel={dict.close}
+                >
+                  <ProjectDetailView
+                    project={project}
+                    detail={detail}
+                    diagram={diagrams[project.slug]}
+                    locale={locale}
+                    titleId={dialogTitleId}
+                  />
+                </ProjectDialog>
+              }
+            />
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Projects({ locale }: { locale: Locale }) {
+  const { projects } = getContent(locale);
+  const dict = ui[locale].projects;
+  const groups = ["automation", "research", "product"] as const;
+  const archive = projects.filter((project) => project.group === "archive");
 
   return (
     <SectionShell id="projects" locale={locale}>
-      <div className="space-y-12">
-        {groups.map((group) => {
-          const items = projects.filter((p) => p.group === group.key);
-          if (items.length === 0) return null;
-          return (
-            <div key={group.key}>
-              <h3 className="mb-4 text-sm font-medium tracking-wide text-muted">{group.label}</h3>
-              <div className="-mb-5 grid gap-x-5 sm:grid-cols-2">
-                {items.map((project) => {
-                  const detail = project.slug ? projectDetails[project.slug] : undefined;
-                  if (!detail || !project.slug) {
-                    return (
-                      <article key={project.title} className={CARD_CLASS}>
-                        <CardBody project={project} dict={dict} />
-                      </article>
-                    );
-                  }
-                  const cardTitleId = `project-${project.slug}-card-title`;
-                  const dialogTitleId = `project-${project.slug}-title`;
-                  const triggerId = `project-${project.slug}-trigger`;
-                  /*
-                   * 닫힌 dialog는 display:none이라 격자 항목을 만들지 않으므로
-                   * 여섯째 구획 안에 트리거와 나란히 두어도 subgrid 정렬이 그대로입니다.
-                   */
-                  return (
-                    <article key={project.title} className={CARD_CLASS}>
-                      <CardBody
-                        project={project}
-                        dict={dict}
-                        titleId={cardTitleId}
-                        action={
-                          <ProjectDialog
-                            triggerId={triggerId}
-                            triggerLabel={dict.detail}
-                            triggerLabelledById={cardTitleId}
-                            labelledById={dialogTitleId}
-                            closeLabel={dict.close}
-                          >
-                            <ProjectDetailView
-                              project={project}
-                              detail={detail}
-                              diagram={diagrams[project.slug]}
-                              locale={locale}
-                              titleId={dialogTitleId}
-                            />
-                          </ProjectDialog>
-                        }
-                      />
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+      <div className="@container space-y-12">
+        {groups.map((group) => (
+          <section key={group}>
+            <h3 className="mb-4 text-sm font-medium tracking-wide text-muted">{dict[group]}</h3>
+            <ProjectGrid items={projects.filter((project) => project.group === group)} locale={locale} />
+          </section>
+        ))}
+        <details className="border-t border-line pt-5">
+          <summary className="cursor-pointer text-sm font-semibold text-muted marker:text-accent hover:text-ink">
+            {dict.archive} <span className="font-mono text-xs">({archive.length})</span>
+          </summary>
+          <div className="mt-5">
+            <ProjectGrid items={archive} locale={locale} />
+          </div>
+        </details>
       </div>
     </SectionShell>
   );

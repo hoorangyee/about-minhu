@@ -2,23 +2,27 @@ import type { SkillCategory } from "@/types/portfolio";
 
 export const skills: SkillCategory[] = [
   {
-    category: "Languages",
-    items: ["TypeScript", "C#", "Kotlin", "SQL"],
+    category: "Programming languages",
+    items: ["Python", "TypeScript", "C#", "Kotlin", "SQL"],
   },
   {
     category: "Frontend",
-    items: ["React", "Next.js", "Zustand", "Tailwind CSS", "FSD architecture"],
+    items: ["React", "Next.js", "Zustand", "Tailwind CSS", "Feature-Sliced Design"],
   },
   {
     category: "Backend",
-    items: ["Spring", "JPA/Hibernate", "Kafka", "WebSocket", "MSSQL", "AWS S3"],
+    items: ["Spring", "JPA / Hibernate", "Kafka", "WebSocket", "SQL Server", "Amazon S3"],
   },
   {
     category: "Desktop",
-    items: [".NET · WPF · WinForms", "WebView2 bridge", "Inter-process communication (IPC)"],
+    items: [".NET", "WPF", "Windows Forms", "WebView2 integration", "Interprocess communication"],
   },
   {
-    category: "Tooling · Observability",
-    items: ["GitHub Actions", "Sentry", "GA4", "Jira automation"],
+    category: "Automation & operations",
+    items: ["GitHub Actions", "Slack API", "Jira API", "Sentry", "Google Analytics 4"],
+  },
+  {
+    category: "AI tools & evaluation",
+    items: ["Claude Code", "Codex", "OpenAI API", "Retrieval-augmented generation (RAG)", "Language model evaluation"],
   },
 ];

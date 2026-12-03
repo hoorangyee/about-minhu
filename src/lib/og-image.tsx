@@ -57,12 +57,10 @@ export async function renderOgImage(locale: Locale) {
             letterSpacing: "-0.02em",
           }}
         >
-          {profile.headline.map((line) => (
-            <div key={line}>{line}</div>
-          ))}
+          {profile.name}
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#3452c4" }}>
-          {profile.name}
+          {new URL(profile.siteUrl).hostname}
         </div>
       </div>
     ),

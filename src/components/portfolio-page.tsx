@@ -16,9 +16,9 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
       <main className="flex-1">
         <Hero locale={locale} />
         <About locale={locale} />
-        <Skills locale={locale} />
         <Experience locale={locale} />
         <Projects locale={locale} />
+        <Skills locale={locale} />
         <Education locale={locale} />
         <Contact locale={locale} />
       </main>

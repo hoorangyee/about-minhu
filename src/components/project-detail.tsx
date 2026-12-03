@@ -20,10 +20,25 @@ export function ProjectDetailView({
   const dict = ui[locale].projects;
   const links = [
     { url: project.githubUrl, label: dict.code },
+    { url: project.demoVideoUrl, label: dict.demoVideo },
     { url: project.demoUrl, label: dict.demo },
     { url: project.paperUrl, label: dict.paper },
     { url: project.bookUrl, label: dict.book },
   ].filter((link): link is { url: string; label: string } => Boolean(link.url));
+  const diagramSection = detail.sections.find((section) => section.showDiagram);
+  const figure = diagram && (
+    <figure className="my-7">
+      <DiagramView
+        diagram={diagram}
+        locale={locale}
+        idPrefix={project.slug ?? "project"}
+        title={diagramSection?.heading ?? project.title}
+      />
+      <figcaption className="mt-3 text-xs leading-relaxed text-muted">
+        {diagram.caption[locale]}
+      </figcaption>
+    </figure>
+  );
 
   return (
     <div>
@@ -39,19 +54,7 @@ export function ProjectDetailView({
 
       <p className="mt-4 text-sm leading-relaxed">{detail.lead}</p>
 
-      {diagram && (
-        <figure className="my-7">
-          <DiagramView
-            diagram={diagram}
-            locale={locale}
-            idPrefix={project.slug ?? "project"}
-            title={project.title}
-          />
-          <figcaption className="mt-3 text-xs leading-relaxed text-muted">
-            {diagram.caption[locale]}
-          </figcaption>
-        </figure>
-      )}
+      {!diagramSection && figure}
 
       {detail.sections.map((section) => (
         <section key={section.heading} className="mt-6">
@@ -61,6 +64,7 @@ export function ProjectDetailView({
               {paragraph}
             </p>
           ))}
+          {section === diagramSection && figure}
         </section>
       ))}
 
