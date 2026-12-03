@@ -25,7 +25,7 @@ export const diagrams: Record<string, Diagram> = {
     nodes: [
       { id: "input", col: 0, row: 1, label: { ko: "악보 편집기", en: "Tab editor" }, sublabel: { ko: "입력 · 이동 · 조옮김", en: "Enter · Move · Transpose" } },
       { id: "tab", col: 1, row: 1, tone: "accent", label: { ko: "음표 데이터", en: "Note data" }, sublabel: { ko: "줄 · 프렛 · 연주 기법", en: "String · Fret · Technique" } },
-      { id: "staff", col: 2, row: 0, label: { ko: "악보 미리보기", en: "Notation preview" } },
+      { id: "staff", col: 2, row: 0, label: { ko: "악보 미리 보기", en: "Notation preview" } },
       { id: "ascii", col: 2, row: 1, label: { ko: "텍스트 악보", en: "Plain-text tab" } },
       { id: "audio", col: 2, row: 2, label: { ko: "소리 재생", en: "Audio playback" }, sublabel: { ko: "Web Audio", en: "Web Audio" } },
     ],
@@ -36,7 +36,7 @@ export const diagrams: Record<string, Diagram> = {
       { from: "tab", to: "audio" },
     ],
     caption: {
-      ko: "악보 미리보기와 텍스트 악보, 소리 재생은 같은 음표 데이터를 사용합니다. 편집기에서 조를 바꾸면 악보에 적힌 음과 재생하는 소리가 함께 바뀝니다.",
+      ko: "악보 미리 보기와 텍스트 악보, 소리 재생은 같은 음표 데이터를 사용합니다. 편집기에서 조를 바꾸면 악보에 적힌 음과 재생하는 소리가 함께 바뀝니다.",
       en: "The notation preview, plain-text tab, and audio all use the same notes. Changing the key in the editor updates both the written music and the sound.",
     },
   },
