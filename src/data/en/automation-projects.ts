@@ -76,7 +76,7 @@ export const automationDetails: Record<string, ProjectDetail> = {
     ],
   },
   "slack-issue-bot": {
-    lead: "Whenever I got a bug report in Slack, I first had to read the thread and find the relevant code. I built and published a bot that starts its investigation from the original conversation and sends the developer a proposed fix.",
+    lead: "Whenever I got a bug report in Slack at work, I had to read the thread and find the relevant code. I built and published this bot as a personal project to speed up that process and used it briefly at work.",
     sections: [
       {
         heading: "From a Slack mention to a proposed fix",

@@ -25,7 +25,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       {
         heading: "Comparing runs and examining individual answers",
         body: [
-          "In 2026, I added a run history using FastAPI and React. Researchers can follow progress and logs while an evaluation runs in the background and look up the settings and results of earlier runs.",
+          "In July 2026, I added a run history using FastAPI and React. Researchers can follow progress and logs while an evaluation runs in the background and look up the settings and results of earlier runs.",
           "Researchers can compare scores side by side, filter questions by score or incorrect answer, and inspect the documents, prompt, model answer, and grading rationale for a question.",
         ],
       },

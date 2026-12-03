@@ -21,9 +21,9 @@ export const projects: Project[] = [
     slug: "lrage",
     group: "research",
     context: "University of Seoul NLP Lab · Co-first author",
-    period: "2024–2026",
+    period: "Research 2024–2025",
     description:
-      "Our research team built a tool to compare how different document search methods and language models answer the same legal questions. I built the interface researchers use to set up experiments and the scoring system that grades answers against criteria for each question.",
+      "Our team built a tool to compare AI answers to the same legal questions. I built the interface for choosing search methods and models, and the system that grades answers against each question’s criteria. In July 2026, I added a web interface for comparing results across experiments.",
     techStack: ["Python", "lm-evaluation-harness", "Pyserini", "Gradio", "FastAPI", "React"],
     ...linksOf("lrage"),
   },

@@ -76,7 +76,7 @@ export const automationDetails: Record<string, ProjectDetail> = {
     ],
   },
   "slack-issue-bot": {
-    lead: "Slack으로 오류를 제보받으면 대화를 읽고 관련 코드부터 찾아야 했습니다. 제보가 올라온 대화에서 조사를 시작해 개발자에게 수정안을 보내는 봇을 만들어 공개했습니다.",
+    lead: "업무 중 Slack으로 버그 제보를 받을 때마다 대화를 읽고 관련 코드를 찾았습니다. 이 과정을 줄이려고 개인 프로젝트로 봇을 만들어 공개했고, 업무에서도 잠시 사용했습니다.",
     sections: [
       {
         heading: "오류 제보에서 예상 원인과 수정안까지",

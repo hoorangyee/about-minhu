@@ -10,9 +10,9 @@ export const projects: Project[] = [
     slug: "lrage",
     group: "research",
     context: "서울시립대학교 자연어처리 연구실 · 공동 제1저자",
-    period: "2024–2026",
+    period: "연구 2024–2025",
     description:
-      "연구팀과 함께 같은 법률 질문에 대한 AI 답변을 비교하는 도구를 만들었습니다. 저는 연구자가 문서 검색 방식과 언어 모델을 선택하는 실험 화면과 문항별 기준으로 답변을 채점하는 기능을 맡았습니다.",
+      "연구팀과 함께 같은 법률 질문에 대한 AI 답변을 비교하는 도구를 만들었습니다. 저는 검색 방식과 언어 모델을 선택하는 실험 화면과 문항별 채점 기능을 맡았습니다. 2026년 7월에는 실험 결과를 비교하는 웹 화면을 추가했습니다.",
     techStack: ["Python", "lm-evaluation-harness", "Pyserini", "Gradio", "FastAPI", "React"],
     githubUrl: "https://github.com/hoorangyee/LRAGE",
     demoVideoUrl: "https://youtu.be/5RU4q2eRqQ0",
